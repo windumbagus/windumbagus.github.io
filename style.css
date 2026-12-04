@@ -214,7 +214,19 @@ p {
 }
 
 .navbar-toggler-icon {
-  filter: invert(1);
+  filter: none;
+}
+
+/* Mobile & tablet: wrap the collapsed menu onto its own full-width row */
+@media (max-width: 991.98px) {
+  .navbar-custom .container-custom {
+    flex-wrap: wrap;
+  }
+
+  .navbar-custom .navbar-collapse {
+    flex-basis: 100%;
+    padding-top: 0.75rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
