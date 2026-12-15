@@ -24,6 +24,13 @@
     <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
 
     <title>Windu M Bagus | Technical Presales</title>
+    <!-- Prevent Theme Flash -->
+    <script>
+      (function () {
+        const theme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
   <body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100">
 
@@ -36,11 +43,37 @@
           <span class="brand-code">&lt;/&gt;</span> Windu M Bagus.
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+        <!-- Right Side Nav Actions (Theme Toggle + Mobile Hamburger) -->
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button id="themeToggleBtn" class="theme-switch" type="button" aria-label="Toggle light and dark mode" title="Toggle Light/Dark Mode" role="switch" aria-checked="false">
+            <span class="theme-switch-track">
+              <span class="theme-switch-thumb">
+                <!-- Sun Icon (Dark Mode View) -->
+                <svg class="theme-svg theme-svg-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.2"></circle>
+                  <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                  <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                  <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                  <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                  <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                  <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                  <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                  <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+                </svg>
+                <!-- Moon Icon (Light Mode View) -->
+                <svg class="theme-svg theme-svg-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </span>
+            </span>
+          </button>
 
-        <div class="collapse navbar-collapse" id="navbarContent">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="navbarContent">
           <ul class="navbar-nav ms-auto align-items-lg-center">
             <li class="nav-item">
               <a class="nav-link active" href="#home">Home</a>
@@ -60,7 +93,7 @@
             <!-- <li class="nav-item">
               <a class="nav-link" href="#projects">Projects</a>
             </li> -->
-            <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <li class="nav-item ms-lg-3 mt-3 mt-lg-0 me-lg-2">
               <a class="btn-nav-cta" href="#contact">Get in Touch</a>
             </li>
           </ul>
@@ -152,7 +185,7 @@
         <div class="row g-4 align-items-stretch">
           <div class="col-lg-7 fade-in-element">
             <div class="card-custom">
-              <h3 class="h4 text-white mb-3">Bridging Business Needs & Technology Solutions</h3>
+              <h3 class="h4 mb-3">Bridging Business Needs & Technology Solutions</h3>
               <p class="about-bio-text">
                 I am a technology professional with over 6 years of experience spanning enterprise application development, solution architecture, and technical presales. My background combines hands-on software engineering with solution design, technical proposal development, and business requirements analysis.
               </p>
@@ -1182,6 +1215,34 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
 
     <script>
+      // Theme Toggle Functionality
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const htmlElement = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          htmlElement.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+          if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', 'true');
+        } else {
+          htmlElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+          if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', 'false');
+        }
+      }
+
+      // Initial check (default to dark)
+      const currentTheme = localStorage.getItem('theme') || 'dark';
+      applyTheme(currentTheme);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const activeTheme = htmlElement.getAttribute('data-theme') || 'dark';
+          const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+          applyTheme(nextTheme);
+        });
+      }
+
       // Scroll to Top Button functionality
       const scrollTopBtn = document.getElementById('scrollTopBtn');
       window.addEventListener('scroll', () => {
