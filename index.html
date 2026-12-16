@@ -27,7 +27,7 @@
     <!-- Prevent Theme Flash -->
     <script>
       (function () {
-        const theme = localStorage.getItem('theme') || 'dark';
+        const theme = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
@@ -45,7 +45,7 @@
 
         <!-- Right Side Nav Actions (Theme Toggle + Mobile Hamburger) -->
         <div class="d-flex align-items-center gap-2 order-lg-3">
-          <button id="themeToggleBtn" class="theme-switch" type="button" aria-label="Toggle light and dark mode" title="Toggle Light/Dark Mode" role="switch" aria-checked="false">
+          <button id="themeToggleBtn" class="theme-switch" type="button" aria-label="Toggle light and dark mode" title="Toggle Light/Dark Mode" role="switch" aria-checked="true">
             <span class="theme-switch-track">
               <span class="theme-switch-thumb">
                 <!-- Sun Icon (Dark Mode View) -->
@@ -1220,25 +1220,25 @@
       const htmlElement = document.documentElement;
 
       function applyTheme(theme) {
-        if (theme === 'light') {
-          htmlElement.setAttribute('data-theme', 'light');
-          localStorage.setItem('theme', 'light');
-          if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', 'true');
-        } else {
+        if (theme === 'dark') {
           htmlElement.setAttribute('data-theme', 'dark');
           localStorage.setItem('theme', 'dark');
           if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', 'false');
+        } else {
+          htmlElement.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+          if (themeToggleBtn) themeToggleBtn.setAttribute('aria-checked', 'true');
         }
       }
 
-      // Initial check (default to dark)
-      const currentTheme = localStorage.getItem('theme') || 'dark';
+      // Initial check (default to light)
+      const currentTheme = localStorage.getItem('theme') || 'light';
       applyTheme(currentTheme);
 
       if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
-          const activeTheme = htmlElement.getAttribute('data-theme') || 'dark';
-          const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+          const activeTheme = htmlElement.getAttribute('data-theme') || 'light';
+          const nextTheme = activeTheme === 'light' ? 'dark' : 'light';
           applyTheme(nextTheme);
         });
       }
